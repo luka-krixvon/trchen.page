@@ -21,14 +21,14 @@
     "name_zh": "陳騰瑞",
     "primary_link": "scholar",
     "linkedin": "https://www.linkedin.com/in/luka-chen/",
-    "metrics_updated": "2026-11-28"
+    "metrics_updated": "2026-11-29"
   },
   "counts": {
     "publications": 13,
     "patents": 12,
     "deposits": 3,
     "awards": 9,
-    "citations": 117,
+    "citations": 118,
     "h_index": 6,
     "i10_index": 4
   },
@@ -1592,7 +1592,7 @@
       "kind": "software",
       "title": "deterministic-int8-llm-inference: measurement programme and reproducibility companion for two papers on cross-kernel INT8 inference numerics",
       "record": "23695800",
-      "views": 29,
+      "views": 31,
       "downloads": 8
     },
     {
@@ -1601,7 +1601,7 @@
       "kind": "dataset",
       "title": "Per-layer int8 activation captures of Qwen3-1.7B (W8A8) for the fault-injection study in arXiv:2609.00363",
       "record": "23696093",
-      "views": 27,
+      "views": 29,
       "downloads": 18
     },
     {
@@ -1610,7 +1610,7 @@
       "kind": "dataset",
       "title": "When Strong Reasoners Join the Pool: run record and code (NVIDIA B300, MATH-500)",
       "record": "23939046",
-      "views": 177,
+      "views": 180,
       "downloads": 23
     }
   ],
