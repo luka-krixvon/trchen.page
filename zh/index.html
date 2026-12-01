@@ -29,7 +29,7 @@
 <meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16191A" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=74166505">
+<link rel="stylesheet" href="../assets/style.css?v=228b4981">
 </head>
 <body>
 <a class="skip" href="#about">跳到主要內容</a>
@@ -175,14 +175,27 @@
             </div>
           </div>
         </li>
-        <li class="pub" data-topics="routing evaluation" data-video="0">
+        <li class="pub" data-topics="routing evaluation" data-video="1">
           <button class="pub-head" type="button" data-pubtoggle aria-expanded="false" aria-controls="pub-routing-oracle">
             <span class="pub-y">2026</span>
             <span class="pub-ttl">What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings</span>
-            <span class="pub-role">獨著</span><span class="pub-src">arXiv</span>
+            <span class="pub-role">獨著</span><span class="pub-src"><span class="pub-talk"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0l10 5-10 5z"/></svg>34:56</span>arXiv</span>
           </button>
-          <div class="pub-body" id="pub-routing-oracle" hidden>
+          <div class="pub-body has-talk" id="pub-routing-oracle" hidden>
             
+            <div class="vpanel" id="talk-routing-oracle">
+              <div class="yt" data-yt="k78QqQo13PY" data-title="What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings">
+                <button class="yt-face" type="button" aria-label="What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings">
+                  <span class="yt-play"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0l10 5-10 5z"/></svg></span>
+                </button>
+                <span class="yt-dur">34:56</span>
+                <span class="yt-demo">正式網站這裡會載入 YouTube 播放器。</span>
+              </div>
+              <div class="chapters">
+                <div class="chaphead"><b>章節</b><span class="talklang">英語發表</span></div>
+                <button class="chap" type="button" data-seek="0"><time>0:00</time><span>前言</span></button><button class="chap" type="button" data-seek="96"><time>1:36</time><span>模型選擇為何重要</span></button><button class="chap" type="button" data-seek="507"><time>8:27</time><span>理想的分數衡量什麼</span></button><button class="chap" type="button" data-seek="1016"><time>16:56</time><span>論文測試了什麼</span></button><button class="chap" type="button" data-seek="1662"><time>27:42</time><span>這些概念如何應用</span></button><button class="chap" type="button" data-seek="1938"><time>32:18</time><span>貢獻與重點</span></button>
+              </div>
+            </div>
             <div class="pub-blurb"><p>Routing 的 benchmark 會拿兩種東西相比：一種是看到回答之前就得選定模型的 policy，另一種是事後只要有任何一份記錄下來的回答正確就算數的 oracle。在 stochastic decoding 下這是兩種不同的 decision class，而兩者的落差常被當成「routing 還有多少空間」。我用 11 個開源模型的凍結 correctness tensor、每個 query×model 格存 30 份回應，在 GSM8K、MATH-500 與 GPQA-Diamond 上做稽核。</p><p class="pub-contrib"><b>貢獻：</b>我證明這個落差所能識別的是一個區間而非單一數字：在相容的 coupling 之下，premium 為零始終是可能的。據此我給出一份解讀 oracle gap 的量測規約——要報這個數字，就必須連同 coupling、decision class、scorer、pool 與抽樣次數一起報。</p></div>
             <div class="pub-meta">
             <p class="pub-a"><b>Teng-Ruei Chen</b></p>
@@ -547,6 +560,64 @@
     "https://arxiv.org/pdf/2607.03436"
    ],
    "identifier": "arXiv:2607.03436"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings",
+   "description": "Routing 的 benchmark 會拿兩種東西相比：一種是看到回答之前就得選定模型的 policy，另一種是事後只要有任何一份記錄下來的回答正確就算數的 oracle。在 stochastic decoding 下這是兩種不同的 decision class，而兩者的落差常被當成「routing 還有多少空間」。我用 11 個開源模型的凍結 correctness tensor、每個 query×model 格存 30 份回應，在 GSM8K、MATH-500 與 GPQA-Diamond 上做稽核。",
+   "uploadDate": "2026-12-01T09:00:00+08:00",
+   "duration": "PT34M56S",
+   "inLanguage": "en",
+   "thumbnailUrl": "https://i.ytimg.com/vi/k78QqQo13PY/maxresdefault.jpg",
+   "embedUrl": "https://www.youtube.com/embed/k78QqQo13PY",
+   "contentUrl": "https://www.youtube.com/watch?v=k78QqQo13PY",
+   "about": {
+    "@id": "https://trchen.page/#routing-oracle"
+   },
+   "hasPart": [
+    {
+     "@type": "Clip",
+     "name": "前言",
+     "startOffset": 0,
+     "endOffset": 96,
+     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=0s"
+    },
+    {
+     "@type": "Clip",
+     "name": "模型選擇為何重要",
+     "startOffset": 96,
+     "endOffset": 507,
+     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=96s"
+    },
+    {
+     "@type": "Clip",
+     "name": "理想的分數衡量什麼",
+     "startOffset": 507,
+     "endOffset": 1016,
+     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=507s"
+    },
+    {
+     "@type": "Clip",
+     "name": "論文測試了什麼",
+     "startOffset": 1016,
+     "endOffset": 1662,
+     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=1016s"
+    },
+    {
+     "@type": "Clip",
+     "name": "這些概念如何應用",
+     "startOffset": 1662,
+     "endOffset": 1938,
+     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=1662s"
+    },
+    {
+     "@type": "Clip",
+     "name": "貢獻與重點",
+     "startOffset": 1938,
+     "endOffset": 2096,
+     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=1938s"
+    }
+   ]
   },
   {
    "@type": "ScholarlyArticle",

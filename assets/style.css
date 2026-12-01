@@ -231,7 +231,10 @@ h2.big{margin-bottom:0}
 .yt-dur,.yt-demo{position:absolute;bottom:11px;font-family:var(--mono);font-size:var(--t-xs);
   background:rgba(5,8,13,.8);border-radius:5px;padding:4px 8px;color:#EEF2F8}
 .yt-dur{right:11px}
-.yt-demo{left:11px;max-width:62%;color:rgba(234,239,247,.72);border:1px solid rgba(255,255,255,.1)}
+.yt-demo{left:11px;max-width:62%;color:rgba(234,239,247,.72);border:1px solid rgba(255,255,255,.1);
+  display:none}
+/* 只有 preview 版掛 data-demo，正式頁不該看到這行字 */
+:root[data-demo="1"] .yt-demo{display:block}
 .chapters{font-family:var(--sans);display:flex;flex-direction:column;gap:2px}
 .chaphead{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
 .chaphead b{font-family:var(--mono);font-size:var(--t-xs);letter-spacing:.13em;text-transform:uppercase;

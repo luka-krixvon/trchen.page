@@ -5,3 +5,6 @@ preview/
 
 # working notes, not for the public repo
 *.local.md
+
+# local tooling, not part of the site
+.claude/

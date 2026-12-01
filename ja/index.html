@@ -29,7 +29,7 @@
 <meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16191A" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=74166505">
+<link rel="stylesheet" href="../assets/style.css?v=228b4981">
 </head>
 <body>
 <a class="skip" href="#about">本文へスキップ</a>
@@ -175,14 +175,27 @@
             </div>
           </div>
         </li>
-        <li class="pub" data-topics="routing evaluation" data-video="0">
+        <li class="pub" data-topics="routing evaluation" data-video="1">
           <button class="pub-head" type="button" data-pubtoggle aria-expanded="false" aria-controls="pub-routing-oracle">
             <span class="pub-y">2026</span>
             <span class="pub-ttl">What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings</span>
-            <span class="pub-role">単著</span><span class="pub-src">arXiv</span>
+            <span class="pub-role">単著</span><span class="pub-src"><span class="pub-talk"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0l10 5-10 5z"/></svg>34:56</span>arXiv</span>
           </button>
-          <div class="pub-body" id="pub-routing-oracle" hidden>
+          <div class="pub-body has-talk" id="pub-routing-oracle" hidden>
             
+            <div class="vpanel" id="talk-routing-oracle">
+              <div class="yt" data-yt="k78QqQo13PY" data-title="What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings">
+                <button class="yt-face" type="button" aria-label="What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings">
+                  <span class="yt-play"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0l10 5-10 5z"/></svg></span>
+                </button>
+                <span class="yt-dur">34:56</span>
+                <span class="yt-demo">公開サイトではここにYouTubeプレーヤーが読み込まれます。</span>
+              </div>
+              <div class="chapters">
+                <div class="chaphead"><b>チャプター</b><span class="talklang">発表は英語</span></div>
+                <button class="chap" type="button" data-seek="0"><time>0:00</time><span>はじめに</span></button><button class="chap" type="button" data-seek="96"><time>1:36</time><span>モデル選択がなぜ重要か</span></button><button class="chap" type="button" data-seek="507"><time>8:27</time><span>理想的なスコアが測るもの</span></button><button class="chap" type="button" data-seek="1016"><time>16:56</time><span>本論文で検証したこと</span></button><button class="chap" type="button" data-seek="1662"><time>27:42</time><span>考え方の応用</span></button><button class="chap" type="button" data-seek="1938"><time>32:18</time><span>貢献とまとめ</span></button>
+              </div>
+            </div>
             <div class="pub-blurb"><p>ルーティング評価では、回答を見る前に一つのモデルを選ぶ方策と、記録済みの回答のどれかが正しければ正解と数える事後オラクルが比較される。確率的デコーディングの下では両者は異なる決定クラスであり、その差はしばしば「ルーティングの伸びしろ」と読まれる。11のオープンモデルの凍結正誤テンソル（問題×モデルごとに30応答）をGSM8K・MATH-500・GPQA-Diamondで監査した。</p><p class="pub-contrib"><b>貢献：</b>この差は数値ではなく区間しか同定しないことを示した：整合的なカップリングの下では差ゼロが常に達成可能であり、表に出る数値はカップリング・決定クラス・採点器・プール・サンプル数に依存する。成果は「ルーティングでどれだけ得られるか」ではなく、オラクル差を読むための計測規約である。</p></div>
             <div class="pub-meta">
             <p class="pub-a"><b>Teng-Ruei Chen</b></p>
@@ -547,6 +560,64 @@
     "https://arxiv.org/pdf/2607.03436"
    ],
    "identifier": "arXiv:2607.03436"
+  },
+  {
+   "@type": "VideoObject",
+   "name": "What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings",
+   "description": "ルーティング評価では、回答を見る前に一つのモデルを選ぶ方策と、記録済みの回答のどれかが正しければ正解と数える事後オラクルが比較される。確率的デコーディングの下では両者は異なる決定クラスであり、その差はしばしば「ルーティングの伸びしろ」と読まれる。11のオープンモデルの凍結正誤テンソル（問題×モデルごとに30応答）をGSM8K・MATH-500・GPQA-Diamondで監査した。",
+   "uploadDate": "2026-12-01T09:00:00+08:00",
+   "duration": "PT34M56S",
+   "inLanguage": "en",
+   "thumbnailUrl": "https://i.ytimg.com/vi/k78QqQo13PY/maxresdefault.jpg",
+   "embedUrl": "https://www.youtube.com/embed/k78QqQo13PY",
+   "contentUrl": "https://www.youtube.com/watch?v=k78QqQo13PY",
+   "about": {
+    "@id": "https://trchen.page/#routing-oracle"
+   },
+   "hasPart": [
+    {
+     "@type": "Clip",
+     "name": "はじめに",
+     "startOffset": 0,
+     "endOffset": 96,
+     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=0s"
+    },
+    {
+     "@type": "Clip",
+     "name": "モデル選択がなぜ重要か",
+     "startOffset": 96,
+     "endOffset": 507,
+     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=96s"
+    },
+    {
+     "@type": "Clip",
+     "name": "理想的なスコアが測るもの",
+     "startOffset": 507,
+     "endOffset": 1016,
+     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=507s"
+    },
+    {
+     "@type": "Clip",
+     "name": "本論文で検証したこと",
+     "startOffset": 1016,
+     "endOffset": 1662,
+     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=1016s"
+    },
+    {
+     "@type": "Clip",
+     "name": "考え方の応用",
+     "startOffset": 1662,
+     "endOffset": 1938,
+     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=1662s"
+    },
+    {
+     "@type": "Clip",
+     "name": "貢献とまとめ",
+     "startOffset": 1938,
+     "endOffset": 2096,
+     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=1938s"
+    }
+   ]
   },
   {
    "@type": "ScholarlyArticle",

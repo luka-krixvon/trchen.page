@@ -224,11 +224,11 @@
       "note": null,
       "venue_key": "routing-oracle",
       "video": {
-        "id": "VIDEO_ID",
-        "duration": "14:02",
-        "iso": "PT14M2S",
-        "minutes": 14,
-        "uploaded": "2026-11-01"
+        "id": "k78QqQo13PY",
+        "duration": "34:56",
+        "iso": "PT34M56S",
+        "minutes": 35,
+        "uploaded": "2026-12-01"
       },
       "links": {
         "arXiv": "https://arxiv.org/abs/2607.03436",
@@ -787,19 +787,27 @@
       "routing-oracle": [
         [
           0,
-          "Problem"
+          "Introduction"
         ],
         [
-          150,
-          "Method"
+          96,
+          "Why model choice matters"
         ],
         [
-          360,
-          "Results"
+          507,
+          "What an ideal score measures"
         ],
         [
-          600,
-          "Limitations"
+          1016,
+          "What the paper tested"
+        ],
+        [
+          1662,
+          "How the ideas can be used"
+        ],
+        [
+          1938,
+          "Contributions and takeaways"
         ]
       ]
     },
@@ -993,19 +1001,27 @@
       "routing-oracle": [
         [
           0,
-          "問題"
+          "前言"
         ],
         [
-          150,
-          "方法"
+          96,
+          "模型選擇為何重要"
         ],
         [
-          360,
-          "結果"
+          507,
+          "理想的分數衡量什麼"
         ],
         [
-          600,
-          "限制"
+          1016,
+          "論文測試了什麼"
+        ],
+        [
+          1662,
+          "這些概念如何應用"
+        ],
+        [
+          1938,
+          "貢獻與重點"
         ]
       ]
     },
@@ -1199,19 +1215,27 @@
       "routing-oracle": [
         [
           0,
-          "問題"
+          "はじめに"
         ],
         [
-          150,
-          "手法"
+          96,
+          "モデル選択がなぜ重要か"
         ],
         [
-          360,
-          "結果"
+          507,
+          "理想的なスコアが測るもの"
         ],
         [
-          600,
-          "限界"
+          1016,
+          "本論文で検証したこと"
+        ],
+        [
+          1662,
+          "考え方の応用"
+        ],
+        [
+          1938,
+          "貢献とまとめ"
         ]
       ]
     },
