@@ -115,7 +115,7 @@ def topbar(L, code, depth, curdir="/", home="", langsuffix="", current=None):
 </header>"""
 
 
-def identity(L, code, depth, curdir="/"):
+def identity(L, code, depth):
     up = "../" * depth
     avatar = (f'<img class="portrait" src="{e(up + SITE["photo"])}" alt="{e(SITE["name"])}" width="128" height="128">'
               if SITE.get("photo") else
@@ -125,18 +125,6 @@ def identity(L, code, depth, curdir="/"):
     order = [SITE.get("primary_link")] + [k for k in labels if k != SITE.get("primary_link")]
     links = [(labels[k], SITE[k]) for k in order if k in labels and SITE.get(k)]
     linkrow = "".join('<a href="%s" rel="me">%s</a>' % (e(u), e(n)) for n, u in links)
-    cta = ""
-    if TALKS:
-        t = TALKS[0]
-        pub = PUBMAP[t["pub"]]
-        v = has_video(pub)
-        if v:
-            cta = ('<a class="talk-cta" href="%s">'
-                   '<span class="tc-play">%s</span>'
-                   '<span class="tc-txt"><b>%s</b><span>%s</span></span>'
-                   '<span class="tc-dur">%s</span></a>'
-                   % (e(talk_href(t, code, curdir)), PLAY,
-                      e(L["ui"]["talk_cta"]), e(pub["title"]), e(v["duration"])))
     return f"""<header class="idblock">
   {avatar}
   <div class="idtext">
@@ -144,7 +132,6 @@ def identity(L, code, depth, curdir="/"):
     <p class="fields">{e(L['role'])}</p>
     <p class="meta">{e(L['location'])} · <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a></p>
     <nav class="idlinks" aria-label="Profiles">{linkrow}</nav>
-    {cta}
   </div>
 </header>"""
 
@@ -346,7 +333,7 @@ def body(L, code, depth, curdir="/"):
     return f"""<a class="skip" href="#about">{e(L['ui']['skip'])}</a>
 {topbar(L, code, depth, curdir=curdir)}
 <main class="page" id="main">
-{identity(L, code, depth, curdir)}
+{identity(L, code, depth)}
   <div class="col">
     <div class="kpi">{counts}</div>
 

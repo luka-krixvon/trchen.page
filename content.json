@@ -762,7 +762,6 @@
       "talk_watch_yt": "Watch on YouTube",
       "talk_posted": "Published",
       "talk_length": "Length",
-      "talk_cta": "Watch the recorded talk",
       "talk_home": "Back to the main page"
     },
     "filters": {
@@ -984,7 +983,6 @@
       "talk_watch_yt": "在 YouTube 觀看",
       "talk_posted": "發布",
       "talk_length": "長度",
-      "talk_cta": "觀看演講錄影",
       "talk_home": "回到首頁"
     },
     "filters": {
@@ -1206,7 +1204,6 @@
       "talk_watch_yt": "YouTubeで見る",
       "talk_posted": "公開",
       "talk_length": "長さ",
-      "talk_cta": "講演の録画を見る",
       "talk_home": "トップページへ戻る"
     },
     "filters": {
