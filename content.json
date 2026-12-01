@@ -755,7 +755,15 @@
       "role_nth": "%s author",
       "role_ordinal": true,
       "dissertation": "Dissertation",
-      "certificate": "Certificate"
+      "certificate": "Certificate",
+      "talk_eyebrow": "Recorded talk",
+      "talk_about": "About this talk",
+      "talk_paper": "The paper",
+      "talk_watch_yt": "Watch on YouTube",
+      "talk_posted": "Published",
+      "talk_length": "Length",
+      "talk_cta": "Watch the recorded talk",
+      "talk_home": "Back to the main page"
     },
     "filters": {
       "all": "All",
@@ -969,7 +977,15 @@
       "role_first": "第一作者",
       "role_nth": "第 %s 作者",
       "dissertation": "博士論文",
-      "certificate": "證書"
+      "certificate": "證書",
+      "talk_eyebrow": "演講錄影",
+      "talk_about": "關於這場演講",
+      "talk_paper": "對應論文",
+      "talk_watch_yt": "在 YouTube 觀看",
+      "talk_posted": "發布",
+      "talk_length": "長度",
+      "talk_cta": "觀看演講錄影",
+      "talk_home": "回到首頁"
     },
     "filters": {
       "all": "全部",
@@ -1183,7 +1199,15 @@
       "role_first": "筆頭著者",
       "role_nth": "第 %s 著者",
       "dissertation": "博士論文",
-      "certificate": "証書"
+      "certificate": "証書",
+      "talk_eyebrow": "講演録画",
+      "talk_about": "この講演について",
+      "talk_paper": "対応する論文",
+      "talk_watch_yt": "YouTubeで見る",
+      "talk_posted": "公開",
+      "talk_length": "長さ",
+      "talk_cta": "講演の録画を見る",
+      "talk_home": "トップページへ戻る"
     },
     "filters": {
       "all": "すべて",
@@ -1658,5 +1682,16 @@
       "ja": "On the Improvement and Evaluation of Protein Secondary Structure Prediction"
     },
     "url": "https://thesis.lib.nycu.edu.tw/items/eef98ceb-ef34-44bf-a0e3-51872cca0d24"
-  }
+  },
+  "talks": [
+    {
+      "slug": "routing-oracle",
+      "pub": "routing-oracle",
+      "blurb": {
+        "en": "A recorded talk on what a routing oracle actually measures once decoding is stochastic. It works through why the gap between a committing policy and a hindsight oracle identifies an interval rather than a single number, and what has to be reported alongside that number for it to mean anything. In English, with slides.",
+        "zh": "這場錄影談的是：在 stochastic decoding 之下，routing oracle 究竟量到了什麼。內容會走過「必須先選定模型的 policy」與「事後 oracle」兩者的落差為何只能識別出一個區間、而不是一個數字，以及要讓這個數字有意義，必須連帶報出哪些東西。英語講述，搭配投影片。",
+        "ja": "確率的デコーディングの下でルーティング・オラクルが実際に何を測っているのかを扱った録画である。事前に一つのモデルを選ぶ方策と事後オラクルの差が、単一の数値ではなく区間しか同定しないのはなぜか、そしてその数値を意味あるものにするために何を併記すべきかを順に説明する。英語、スライドあり。"
+      }
+    }
+  ]
 }

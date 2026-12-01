@@ -29,12 +29,12 @@
 <meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16191A" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=228b4981">
+<link rel="stylesheet" href="../assets/style.css?v=c3655c10">
 </head>
 <body>
 <a class="skip" href="#about">跳到主要內容</a>
 <header class="topbar">
-  <nav class="topnav" aria-label="關於"><a href="#about">關於</a><a href="#research">研究</a><a href="#publications">論文</a><a href="#deposits">資料集與程式</a><a href="#patents">專利（發明人）</a><a href="#awards">獲獎</a></nav>
+  <nav class="topnav" aria-label="關於"><a href="#about">關於</a><a href="#research">研究</a><a href="#publications">論文</a><a href="#deposits">資料集與程式</a><a href="#patents">專利（發明人）</a><a href="#awards">獲獎</a><a href="talk/routing-oracle/">演講</a></nav>
   <div class="topbar-r">
     <nav class="langs" aria-label="Language"><a href="../" hreflang="en">EN</a><a href="../zh/" hreflang="zh-Hant-TW" aria-current="page">中文</a><a href="../ja/" hreflang="ja">日本語</a></nav>
     <button class="themebtn" type="button" data-theme-toggle aria-label="深淺色">◐</button>
@@ -48,6 +48,7 @@
     <p class="fields">AI 基礎設施 · LLM 推論 · 資訊安全 · 深度學習 · 生物資訊</p>
     <p class="meta">桃園，台灣 · <a href="mailto:ymchen.bi04g@g2.nctu.edu.tw">ymchen.bi04g@g2.nctu.edu.tw</a></p>
     <nav class="idlinks" aria-label="Profiles"><a href="https://scholar.google.com/citations?user=PiuFUZ8AAAAJ" rel="me">Google Scholar</a><a href="https://orcid.org/0000-0001-8995-334X" rel="me">ORCID</a><a href="https://www.linkedin.com/in/luka-chen/" rel="me">LinkedIn</a><a href="https://github.com/luka-krixvon" rel="me">GitHub</a></nav>
+    <a class="talk-cta" href="talk/routing-oracle/"><span class="tc-play"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0l10 5-10 5z"/></svg></span><span class="tc-txt"><b>觀看演講錄影</b><span>What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings</span></span><span class="tc-dur">34:56</span></a>
   </div>
 </header>
   <div class="col">
@@ -559,65 +560,10 @@
     "https://arxiv.org/abs/2607.03436",
     "https://arxiv.org/pdf/2607.03436"
    ],
-   "identifier": "arXiv:2607.03436"
-  },
-  {
-   "@type": "VideoObject",
-   "name": "What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings",
-   "description": "Routing 的 benchmark 會拿兩種東西相比：一種是看到回答之前就得選定模型的 policy，另一種是事後只要有任何一份記錄下來的回答正確就算數的 oracle。在 stochastic decoding 下這是兩種不同的 decision class，而兩者的落差常被當成「routing 還有多少空間」。我用 11 個開源模型的凍結 correctness tensor、每個 query×model 格存 30 份回應，在 GSM8K、MATH-500 與 GPQA-Diamond 上做稽核。",
-   "uploadDate": "2026-12-01T09:00:00+08:00",
-   "duration": "PT34M56S",
-   "inLanguage": "en",
-   "thumbnailUrl": "https://i.ytimg.com/vi/k78QqQo13PY/maxresdefault.jpg",
-   "embedUrl": "https://www.youtube.com/embed/k78QqQo13PY",
-   "contentUrl": "https://www.youtube.com/watch?v=k78QqQo13PY",
-   "about": {
-    "@id": "https://trchen.page/#routing-oracle"
-   },
-   "hasPart": [
-    {
-     "@type": "Clip",
-     "name": "前言",
-     "startOffset": 0,
-     "endOffset": 96,
-     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=0s"
-    },
-    {
-     "@type": "Clip",
-     "name": "模型選擇為何重要",
-     "startOffset": 96,
-     "endOffset": 507,
-     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=96s"
-    },
-    {
-     "@type": "Clip",
-     "name": "理想的分數衡量什麼",
-     "startOffset": 507,
-     "endOffset": 1016,
-     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=507s"
-    },
-    {
-     "@type": "Clip",
-     "name": "論文測試了什麼",
-     "startOffset": 1016,
-     "endOffset": 1662,
-     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=1016s"
-    },
-    {
-     "@type": "Clip",
-     "name": "這些概念如何應用",
-     "startOffset": 1662,
-     "endOffset": 1938,
-     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=1662s"
-    },
-    {
-     "@type": "Clip",
-     "name": "貢獻與重點",
-     "startOffset": 1938,
-     "endOffset": 2096,
-     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=1938s"
-    }
-   ]
+   "identifier": "arXiv:2607.03436",
+   "subjectOf": {
+    "@id": "https://trchen.page/zh/talk/routing-oracle/#video"
+   }
   },
   {
    "@type": "ScholarlyArticle",
@@ -841,6 +787,6 @@
  ]
 }
 </script>
-<script src="../assets/site.js?v=f3083b8a" defer></script>
+<script src="../assets/site.js?v=2d4d8ac3" defer></script>
 </body>
 </html>

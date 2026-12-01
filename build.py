@@ -9,6 +9,7 @@ YouTube players are stand-ins instead of real embeds.
 """
 import html
 import json
+import posixpath
 import re
 import pathlib
 
@@ -18,6 +19,30 @@ SITE, COUNTS, PUBS, PATS, LANGS = C["site"], C["counts"], C["publications"], C["
 DEMO_VIDEO = False
 AWARDS, APPS, DEPS = C["awards"], C["appearances"], C["deposits"]
 METRICS = C.get("metrics") or {}
+TALKS = C.get("talks") or []
+PUBMAP = dict((p["id"], p) for p in PUBS)
+TALKBYPUB = dict((t["pub"], t) for t in TALKS)
+DIRS = dict((l["code"], l["dir"]) for l in LANGS)
+
+
+def has_video(pub):
+    v = pub.get("video")
+    return v if (v and v.get("id") not in ("", "VIDEO_ID")) else None
+
+
+def talk_href(t, code, curdir):
+    """This talk's page, as seen from `curdir` (a folder path from the site root)."""
+    d = DIRS[code]
+    target = "/" + (d + "/" if d else "") + "talk/" + t["slug"] + "/"
+    if DEMO_VIDEO:     # preview pages sit flat, outside the real tree
+        return SITE["domain"].rstrip("/") + target
+    r = posixpath.relpath(target, curdir)
+    return "./" if r == "." else (r if r.endswith("/") else r + "/")
+
+
+def talk_abs(t, code):
+    d = DIRS[code]
+    return SITE["domain"].rstrip("/") + "/" + (d + "/" if d else "") + "talk/" + t["slug"] + "/"
 
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -64,14 +89,21 @@ def authors(pub):
     return ", ".join(out)
 
 
-def topbar(L, code, depth):
+def topbar(L, code, depth, curdir="/", home="", langsuffix="", current=None):
+    """`home` prefixes the section anchors, so a talk page links back to its own
+    language's main page; `langsuffix` keeps the language switcher on the same page."""
     up = "../" * depth
-    nav = "".join('<a href="#%s">%s</a>' % (k, e(L["nav"][k]))
+    nav = "".join('<a href="%s#%s">%s</a>' % (home, k, e(L["nav"][k]))
                   for k in (["about", "research", "publications"]
                             + (["deposits"] if DEPS else []) + (["patents"] if PATS else []) + ["awards"]))
+    if TALKS:
+        # one talk, so the nav points straight at it; a second one needs an index page
+        nav += '<a href="%s"%s>%s</a>' % (
+            e(talk_href(TALKS[0], code, curdir)),
+            ' aria-current="page"' if current == "talk" else "", e(L["nav"]["talks"]))
     langs = "".join(
         '<a href="%s" hreflang="%s"%s>%s</a>' % (
-            e(up + (l["dir"] + "/" if l["dir"] else "")), e(l["hreflang"]),
+            e(up + (l["dir"] + "/" if l["dir"] else "") + langsuffix), e(l["hreflang"]),
             ' aria-current="page"' if l["code"] == code else "", e(l["label"]))
         for l in LANGS)
     return f"""<header class="topbar">
@@ -83,7 +115,7 @@ def topbar(L, code, depth):
 </header>"""
 
 
-def identity(L, code, depth):
+def identity(L, code, depth, curdir="/"):
     up = "../" * depth
     avatar = (f'<img class="portrait" src="{e(up + SITE["photo"])}" alt="{e(SITE["name"])}" width="128" height="128">'
               if SITE.get("photo") else
@@ -93,6 +125,18 @@ def identity(L, code, depth):
     order = [SITE.get("primary_link")] + [k for k in labels if k != SITE.get("primary_link")]
     links = [(labels[k], SITE[k]) for k in order if k in labels and SITE.get(k)]
     linkrow = "".join('<a href="%s" rel="me">%s</a>' % (e(u), e(n)) for n, u in links)
+    cta = ""
+    if TALKS:
+        t = TALKS[0]
+        pub = PUBMAP[t["pub"]]
+        v = has_video(pub)
+        if v:
+            cta = ('<a class="talk-cta" href="%s">'
+                   '<span class="tc-play">%s</span>'
+                   '<span class="tc-txt"><b>%s</b><span>%s</span></span>'
+                   '<span class="tc-dur">%s</span></a>'
+                   % (e(talk_href(t, code, curdir)), PLAY,
+                      e(L["ui"]["talk_cta"]), e(pub["title"]), e(v["duration"])))
     return f"""<header class="idblock">
   {avatar}
   <div class="idtext">
@@ -100,6 +144,7 @@ def identity(L, code, depth):
     <p class="fields">{e(L['role'])}</p>
     <p class="meta">{e(L['location'])} · <a href="mailto:{e(SITE['email'])}">{e(SITE['email'])}</a></p>
     <nav class="idlinks" aria-label="Profiles">{linkrow}</nav>
+    {cta}
   </div>
 </header>"""
 
@@ -170,7 +215,7 @@ def publication(pub, L, i, code):
         </li>"""
 
 
-def body(L, code, depth):
+def body(L, code, depth, curdir="/"):
     up = "../" * depth
     lab = L["count_labels"]
     headline = "".join(
@@ -299,9 +344,9 @@ def body(L, code, depth):
       <p class="filt-note">{e(L['ui']['patent_note'])}</p>
     </section>"""
     return f"""<a class="skip" href="#about">{e(L['ui']['skip'])}</a>
-{topbar(L, code, depth)}
+{topbar(L, code, depth, curdir=curdir)}
 <main class="page" id="main">
-{identity(L, code, depth)}
+{identity(L, code, depth, curdir)}
   <div class="col">
     <div class="kpi">{counts}</div>
 
@@ -393,41 +438,20 @@ def jsonld(L, code):
                 ids.append(prefix + tail)
         if ids:
             art["identifier"] = ids if len(ids) > 1 else ids[0]
+        # The talk has its own watch page, and that is where the VideoObject and its
+        # chapters are declared — once. Here the article only points at it, so the
+        # two pages never compete to be the watch page for the same video.
+        t = TALKBYPUB.get(p["id"])
+        if t and has_video(p):
+            art["subjectOf"] = {"@id": talk_abs(t, code) + "#video"}
         g.append(art)
-        v = p.get("video")
-        if v and v.get("id") in ("", "VIDEO_ID"):
-            v = None          # never advertise a placeholder video to search engines
-        if v:
-            mm, _, ss = v["duration"].partition(":")
-            total = int(mm) * 60 + int(ss or 0)
-            chaps = L["chapters"].get(p["id"], [])
-            parts = []
-            for n, (sec, txt) in enumerate(chaps):
-                end = chaps[n + 1][0] if n + 1 < len(chaps) else total
-                parts.append({"@type": "Clip", "name": txt,
-                              "startOffset": sec, "endOffset": end,
-                              "url": "https://www.youtube.com/watch?v=%s&t=%ds" % (v["id"], sec)})
-            sm = p.get("summary")
-            desc = (sm.get(code) or sm.get("en")) if isinstance(sm, dict) else (sm or p["title"])
-            item = {
-                "@type": "VideoObject", "name": p["title"],
-                "description": desc,
-                "uploadDate": v["uploaded"] + "T09:00:00+08:00",
-                "duration": v["iso"], "inLanguage": "en",
-                "thumbnailUrl": "https://i.ytimg.com/vi/%s/maxresdefault.jpg" % v["id"],
-                "embedUrl": "https://www.youtube.com/embed/%s" % v["id"],
-                "contentUrl": "https://www.youtube.com/watch?v=%s" % v["id"],
-                "about": {"@id": base + "/#" + p["id"]},
-            }
-            if parts:
-                item["hasPart"] = parts
-            g.append(item)
     return json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False, indent=1)
 
 
 def page(code, demo=False, standalone=True):
     L, depth = C[code], 0 if (code == "en" or demo) else 1
     up = "../" * depth
+    curdir = "/" + (DIRS[code] + "/" if DIRS[code] else "")
     css, js = (HERE / "assets" / "style.css").read_text(encoding="utf-8"), (HERE / "assets" / "site.js").read_text(encoding="utf-8")
     base = SITE["domain"].rstrip("/")
     alts = "".join('<link rel="alternate" hreflang="%s" href="%s/%s">' % (
@@ -448,7 +472,7 @@ def page(code, demo=False, standalone=True):
              + cjk + '&display=swap">')
     if demo:
         globals()["DEMO_VIDEO"] = True
-        b = body(L, code, 0)
+        b = body(L, code, 0, curdir)
         globals()["DEMO_VIDEO"] = False
         for l in LANGS:  # preview pages sit side by side, not in language folders
             b = b.replace('href="%s"' % (l["dir"] + "/" if l["dir"] else ""),
@@ -496,9 +520,194 @@ def page(code, demo=False, standalone=True):
 <link rel="stylesheet" href="{up}assets/style.css?v={ver("assets/style.css")}">
 </head>
 <body>
-{body(L, code, depth)}
+{body(L, code, depth, curdir)}
 <script type="application/ld+json">
 {jsonld(L, code)}
+</script>
+<script src="{up}assets/site.js?v={ver("assets/site.js")}" defer></script>
+</body>
+</html>
+"""
+
+
+def talk_jsonld(t, code):
+    """One watch page, one VideoObject, chapters attached to it."""
+    L, pub = C[code], PUBMAP[t["pub"]]
+    v = has_video(pub)
+    base, canon = SITE["domain"].rstrip("/"), talk_abs(t, code)
+    mm, _, ss = v["duration"].partition(":")
+    total = int(mm) * 60 + int(ss or 0)
+    chaps = L["chapters"].get(pub["id"], [])
+    parts = []
+    for i, (sec, txt) in enumerate(chaps):
+        end = chaps[i + 1][0] if i + 1 < len(chaps) else total
+        parts.append({"@type": "Clip", "name": txt, "startOffset": sec, "endOffset": end,
+                      "url": canon + "?t=%ds" % sec})
+    blurb = t["blurb"].get(code) or t["blurb"]["en"]
+    person = {"@type": "Person", "@id": base + "/#person", "name": SITE["name"],
+              "url": base + "/", "sameAs": [u for u in (SITE["scholar"], SITE["orcid"]) if u]}
+    article = {"@type": "ScholarlyArticle", "@id": base + "/#" + pub["id"],
+               "name": pub["title"], "headline": pub["title"],
+               "datePublished": str(pub["year"]),
+               "author": {"@id": base + "/#person"}}
+    canonical = (pub.get("links") or {}).get("DOI") or (pub.get("links") or {}).get("arXiv")
+    if canonical:
+        article["url"] = canonical
+    video = {
+        "@type": "VideoObject", "@id": canon + "#video",
+        "name": pub["title"], "description": blurb, "url": canon,
+        "uploadDate": v["uploaded"] + "T09:00:00+08:00",
+        "duration": v["iso"], "inLanguage": "en",
+        "thumbnailUrl": "https://i.ytimg.com/vi/%s/maxresdefault.jpg" % v["id"],
+        "embedUrl": "https://www.youtube-nocookie.com/embed/%s" % v["id"],
+        "contentUrl": "https://www.youtube.com/watch?v=%s" % v["id"],
+        "author": {"@id": base + "/#person"},
+        "creator": {"@id": base + "/#person"},
+        "publisher": {"@id": base + "/#person"},
+        "about": {"@id": base + "/#" + pub["id"]},
+    }
+    if parts:
+        video["hasPart"] = parts
+    home = base + "/" + (DIRS[code] + "/" if DIRS[code] else "")
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": SITE["name"], "item": home},
+        {"@type": "ListItem", "position": 2, "name": pub["title"], "item": canon}]}
+    return json.dumps({"@context": "https://schema.org",
+                       "@graph": [person, article, video, crumbs]},
+                      ensure_ascii=False, indent=1)
+
+
+def talk_page(t, code):
+    L, pub = C[code], PUBMAP[t["pub"]]
+    v = has_video(pub)
+    depth = 2 if code == "en" else 3
+    up = "../" * depth
+    base, canon = SITE["domain"].rstrip("/"), talk_abs(t, code)
+    home = up + (DIRS[code] + "/" if DIRS[code] else "")
+    suffix = "talk/" + t["slug"] + "/"
+    curdir = "/" + (DIRS[code] + "/" if DIRS[code] else "") + suffix
+    blurb = t["blurb"].get(code) or t["blurb"]["en"]
+    title = pub["title"]
+    mt = "%s \u2014 %s" % (title, SITE["name"])
+
+    alts = "".join('<link rel="alternate" hreflang="%s" href="%s/%s%s">' % (
+        e(l["hreflang"]), base, l["dir"] + "/" if l["dir"] else "", suffix) for l in LANGS)
+    alts += '<link rel="alternate" hreflang="x-default" href="%s/%s">' % (base, suffix)
+    oglocales = {"en": "en_US", "zh": "zh_TW", "ja": "ja_JP"}
+    oglocale_alt = "".join('<meta property="og:locale:alternate" content="%s">' % x
+                           for k, x in oglocales.items() if k != code and k in C)
+    cjk = {"zh": "&family=Noto+Sans+TC:wght@400;500;700;900",
+           "ja": "&family=Noto+Sans+JP:wght@400;500;700;900"}.get(code, "")
+    fonts = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
+             '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
+             'family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700'
+             + cjk + '&display=swap">')
+
+    # Chapters are real links first (they work with no JavaScript, and Google sees
+    # a deep link per chapter); site.js upgrades a click into an in-page seek.
+    chaps = "".join(
+        '<a class="chap" href="https://www.youtube.com/watch?v=%s&amp;t=%ds" data-seek="%d">'
+        '<time>%s</time><span>%s</span></a>' % (e(v["id"]), sec, sec, mmss(sec), e(txt))
+        for sec, txt in L["chapters"].get(pub["id"], []))
+
+    acts = []
+    for k, u in (pub.get("links") or {}).items():
+        acts.append('<a href="%s">%s</a>' % (e(u), e(k.upper() if k in ("pdf", "bibtex") else k.capitalize())))
+    acts.append('<a href="https://youtu.be/%s">%s</a>' % (e(v["id"]), e(L["ui"]["talk_watch_yt"])))
+    venue = L["venues"].get(pub.get("venue_key", ""), pub.get("venue", ""))
+
+    facts = "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (e(a), e(b)) for a, b in (
+        (L["ui"]["talk_length"], v["duration"]),
+        (L["ui"]["talk_posted"], v["uploaded"]),
+        (L["ui"]["chapters"], str(len(L["chapters"].get(pub["id"], [])))),
+    ))
+
+    bodyhtml = f"""<a class="skip" href="#talk">{e(L['ui']['skip'])}</a>
+{topbar(L, code, depth, curdir=curdir, home=home, langsuffix=suffix, current="talk")}
+<main class="page talkpage" id="main">
+  <div class="col">
+    <article class="talkwrap" id="talk">
+      <span class="eyebrow">{e(L['ui']['talk_eyebrow'])}</span>
+      <h1 class="talk-h1">{e(title)}</h1>
+      <p class="talk-by">{e(SITE['name'])} \u00b7 {e(venue)}</p>
+
+      <div class="vpanel talk-v">
+        <div class="yt" data-yt="{e(v['id'])}" data-title="{e(title)}">
+          <iframe src="https://www.youtube-nocookie.com/embed/{e(v['id'])}?rel=0&amp;modestbranding=1"
+            title="{e(title)}" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; encrypted-media; picture-in-picture; web-share"></iframe>
+        </div>
+        <div class="chapters">
+          <div class="chaphead"><b>{e(L['ui']['chapters'])}</b><span class="talklang">{e(L['ui']['talk_lang'])}</span></div>
+          {chaps}
+        </div>
+      </div>
+
+      <div class="talk-grid">
+        <div class="talk-about">
+          <h2>{e(L['ui']['talk_about'])}</h2>
+          <p>{e(blurb)}</p>
+          <h2>{e(L['ui']['talk_paper'])}</h2>
+          <p class="talk-paper">{e(title)}</p>
+          <div class="acts">{''.join(acts)}</div>
+        </div>
+        <dl class="talk-facts">{facts}</dl>
+      </div>
+
+      <p class="talk-back"><a href="{e(home)}">\u2190 {e(L['ui']['talk_home'])}</a></p>
+    </article>
+
+    <footer class="site">
+      <span>{e(SITE['name'])} \u00b7 {e(SITE['email'])}</span>
+      <span>{e(L['ui']['updated'])}</span>
+    </footer>
+  </div>
+</main>"""
+
+    return f"""<!doctype html>
+<html lang="{e(L['lang_attr'])}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(mt)}</title>
+<meta name="description" content="{e(blurb)}">
+<link rel="canonical" href="{canon}">
+{alts}
+<meta name="author" content="{e(SITE['name'])}">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="{e(SITE['name'])}">
+<meta property="og:url" content="{canon}">
+<meta property="og:locale" content="{oglocales.get(code, 'en_US')}">
+{oglocale_alt}
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(blurb)}">
+<meta property="og:image" content="https://i.ytimg.com/vi/{e(v['id'])}/maxresdefault.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="{e(title)}">
+<meta property="og:video" content="https://www.youtube.com/watch?v={e(v['id'])}">
+<meta property="og:video:url" content="https://www.youtube.com/watch?v={e(v['id'])}">
+<meta property="og:video:duration" content="{int(v['duration'].split(':')[0]) * 60 + int(v['duration'].split(':')[1])}">
+<meta name="twitter:card" content="player">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(blurb)}">
+<meta name="twitter:image" content="https://i.ytimg.com/vi/{e(v['id'])}/maxresdefault.jpg">
+<meta name="twitter:player" content="https://www.youtube.com/embed/{e(v['id'])}">
+<meta name="twitter:player:width" content="1280">
+<meta name="twitter:player:height" content="720">
+<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{up}favicon-96.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
+<meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16191A" media="(prefers-color-scheme: dark)">
+{fonts}
+<link rel="stylesheet" href="{up}assets/style.css?v={ver("assets/style.css")}">
+</head>
+<body>
+{bodyhtml}
+<script type="application/ld+json">
+{talk_jsonld(t, code)}
 </script>
 <script src="{up}assets/site.js?v={ver("assets/site.js")}" defer></script>
 </body>
@@ -532,12 +741,24 @@ def main():
         out.write_text(page(l["code"]), encoding="utf-8")
         written.append(out.relative_to(HERE))
 
+    for t in TALKS:
+        for l in LANGS:
+            d = l["dir"] + "/" if l["dir"] else ""
+            out = HERE / (d + "talk/" + t["slug"] + "/index.html")
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(talk_page(t, l["code"]), encoding="utf-8")
+            written.append(out.relative_to(HERE))
+
     base = SITE["domain"].rstrip("/")
-    urls = "".join("<url><loc>%s/%s</loc>%s</url>" % (
-        base, l["dir"] + "/" if l["dir"] else "",
-        "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s/%s"/>' % (
-            a["hreflang"], base, a["dir"] + "/" if a["dir"] else "") for a in LANGS))
-        for l in LANGS)
+
+    def cluster(suffix=""):
+        """One <url> per language, each listing every language of the same page."""
+        alts = "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s/%s%s"/>' % (
+            a["hreflang"], base, a["dir"] + "/" if a["dir"] else "", suffix) for a in LANGS)
+        return "".join("<url><loc>%s/%s%s</loc>%s</url>" % (
+            base, l["dir"] + "/" if l["dir"] else "", suffix, alts) for l in LANGS)
+
+    urls = cluster() + "".join(cluster("talk/" + t["slug"] + "/") for t in TALKS)
     (HERE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:xhtml="http://www.w3.org/1999/xhtml">%s</urlset>\n' % urls, encoding="utf-8")

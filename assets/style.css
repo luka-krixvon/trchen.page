@@ -342,7 +342,8 @@ footer.site{padding-block:30px 56px;font-family:var(--mono);font-size:var(--t-xs
 @media print{
   :root{--paper:#fff;--surface:#fff;--ink:#000;--ink2:#333;--ink3:#555;
         --line:#bbb;--hair:#ddd;--accent:#000;--accent-soft:#f0f0f0;--sig:#000;--sig-soft:#f0f0f0}
-  .topbar,.rail-nav,.filters,.filt-note,.scholar,.themebtn,.langs,.vpanel,.skip{display:none!important}
+  .topbar,.rail-nav,.filters,.filt-note,.scholar,.themebtn,.langs,.vpanel,.skip,
+  .talk-cta,.talk-back{display:none!important}
   .layout{display:block;max-width:none}
   .rail{position:static;border:0;padding:0 0 14pt;break-inside:avoid}
   .rail-foot{border-top:1px solid #bbb}
@@ -420,3 +421,46 @@ footer.site{padding-block:30px 56px;font-family:var(--mono);font-size:var(--t-xs
   .kpi-main b{font-size:clamp(28px,8.6vw,38px)}
   .idtext h1{letter-spacing:-.03em}
 }
+
+/* ---------- the talk, pulled out ---------- */
+/* The home page carries a pointer; the talk page is where watching is the point. */
+.talk-cta{display:inline-flex;align-items:center;gap:12px;margin-top:8px;
+  padding:10px 16px 10px 12px;border-radius:10px;text-decoration:none;max-width:100%;
+  background:var(--sig-soft);border:1px solid color-mix(in srgb,var(--sig) 30%,transparent);
+  transition:border-color .15s,transform .15s}
+.talk-cta:hover{border-color:var(--sig);transform:translateY(-1px)}
+.tc-play{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sig);
+  display:grid;place-items:center}
+.tc-play svg{width:10px;height:10px;fill:#fff;margin-left:2px}
+.tc-txt{min-width:0;display:flex;flex-direction:column;gap:3px}
+.tc-txt b{font-family:var(--mono);font-size:var(--t-xs);letter-spacing:.1em;font-weight:500;
+  text-transform:uppercase;color:var(--sig)}
+.tc-txt > span{font-family:var(--sans);font-size:var(--t-sm);color:var(--ink);line-height:1.35;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.tc-dur{flex:none;margin-left:14px;font-family:var(--mono);font-size:var(--t-xs);color:var(--sig);
+  font-variant-numeric:tabular-nums}
+@media (max-width:620px){.tc-txt > span{-webkit-line-clamp:2}}
+
+.talkwrap{padding-block:clamp(26px,4vw,42px) 10px}
+.talk-h1{font-family:var(--serif);font-size:clamp(25px,2.9vw,34px);font-weight:700;
+  letter-spacing:-.03em;line-height:1.18;color:var(--ink);max-width:31ch;margin-bottom:11px}
+.talk-by{font-family:var(--mono);font-size:var(--t-xs);color:var(--ink3);margin-bottom:26px}
+.vpanel.talk-v{display:grid;margin-top:0;max-width:none;gap:28px;align-items:start;
+  grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.talk-v .chap{text-decoration:none}
+.talk-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;
+  align-items:start;margin-top:38px;padding-top:30px;border-top:1px solid var(--line)}
+.talk-about h2{font-family:var(--sans);font-size:var(--t-xs);font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink3);margin-bottom:11px}
+.talk-about p{font-size:var(--t-base);line-height:1.68;color:var(--ink2);max-width:62ch;
+  margin-bottom:26px}
+.talk-paper{font-family:var(--serif);color:var(--ink);font-weight:500}
+.talk-facts{font-family:var(--mono);font-size:var(--t-xs);border-top:2px solid var(--ink)}
+.talk-facts > div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;
+  border-bottom:1px solid var(--hair)}
+.talk-facts dt{color:var(--ink3)}
+.talk-facts dd{color:var(--ink);font-variant-numeric:tabular-nums}
+.talk-back{margin-top:36px;font-family:var(--sans);font-size:var(--t-sm)}
+.talk-back a{color:var(--accent);text-decoration:none}
+.talk-back a:hover{text-decoration:underline}
+@media (max-width:860px){.vpanel.talk-v,.talk-grid{grid-template-columns:1fr;gap:22px}}

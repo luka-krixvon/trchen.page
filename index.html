@@ -29,12 +29,12 @@
 <meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16191A" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=228b4981">
+<link rel="stylesheet" href="assets/style.css?v=c3655c10">
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
 <header class="topbar">
-  <nav class="topnav" aria-label="About"><a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#deposits">Datasets &amp; software</a><a href="#patents">Patents as inventor</a><a href="#awards">Awards</a></nav>
+  <nav class="topnav" aria-label="About"><a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#deposits">Datasets &amp; software</a><a href="#patents">Patents as inventor</a><a href="#awards">Awards</a><a href="talk/routing-oracle/">Talks</a></nav>
   <div class="topbar-r">
     <nav class="langs" aria-label="Language"><a href="" hreflang="en" aria-current="page">EN</a><a href="zh/" hreflang="zh-Hant-TW">中文</a><a href="ja/" hreflang="ja">日本語</a></nav>
     <button class="themebtn" type="button" data-theme-toggle aria-label="Theme">◐</button>
@@ -48,6 +48,7 @@
     <p class="fields">AI infrastructure · LLM inference · Information security · Deep learning · Bioinformatics</p>
     <p class="meta">Taoyuan, Taiwan · <a href="mailto:ymchen.bi04g@g2.nctu.edu.tw">ymchen.bi04g@g2.nctu.edu.tw</a></p>
     <nav class="idlinks" aria-label="Profiles"><a href="https://scholar.google.com/citations?user=PiuFUZ8AAAAJ" rel="me">Google Scholar</a><a href="https://orcid.org/0000-0001-8995-334X" rel="me">ORCID</a><a href="https://www.linkedin.com/in/luka-chen/" rel="me">LinkedIn</a><a href="https://github.com/luka-krixvon" rel="me">GitHub</a></nav>
+    <a class="talk-cta" href="talk/routing-oracle/"><span class="tc-play"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0l10 5-10 5z"/></svg></span><span class="tc-txt"><b>Watch the recorded talk</b><span>What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings</span></span><span class="tc-dur">34:56</span></a>
   </div>
 </header>
   <div class="col">
@@ -559,65 +560,10 @@
     "https://arxiv.org/abs/2607.03436",
     "https://arxiv.org/pdf/2607.03436"
    ],
-   "identifier": "arXiv:2607.03436"
-  },
-  {
-   "@type": "VideoObject",
-   "name": "What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings",
-   "description": "Routing benchmarks compare a policy that must commit to one model before seeing its answer against a hindsight oracle that credits any correct recorded output. Under random decoding these are different decision classes, and the gap between them is often read as a routing opportunity. I audited frozen correctness tensors from 11 open models with 30 archived responses per query–model cell on GSM8K, MATH-500 and GPQA-Diamond.",
-   "uploadDate": "2026-12-01T09:00:00+08:00",
-   "duration": "PT34M56S",
-   "inLanguage": "en",
-   "thumbnailUrl": "https://i.ytimg.com/vi/k78QqQo13PY/maxresdefault.jpg",
-   "embedUrl": "https://www.youtube.com/embed/k78QqQo13PY",
-   "contentUrl": "https://www.youtube.com/watch?v=k78QqQo13PY",
-   "about": {
-    "@id": "https://trchen.page/#routing-oracle"
-   },
-   "hasPart": [
-    {
-     "@type": "Clip",
-     "name": "Introduction",
-     "startOffset": 0,
-     "endOffset": 96,
-     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=0s"
-    },
-    {
-     "@type": "Clip",
-     "name": "Why model choice matters",
-     "startOffset": 96,
-     "endOffset": 507,
-     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=96s"
-    },
-    {
-     "@type": "Clip",
-     "name": "What an ideal score measures",
-     "startOffset": 507,
-     "endOffset": 1016,
-     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=507s"
-    },
-    {
-     "@type": "Clip",
-     "name": "What the paper tested",
-     "startOffset": 1016,
-     "endOffset": 1662,
-     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=1016s"
-    },
-    {
-     "@type": "Clip",
-     "name": "How the ideas can be used",
-     "startOffset": 1662,
-     "endOffset": 1938,
-     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=1662s"
-    },
-    {
-     "@type": "Clip",
-     "name": "Contributions and takeaways",
-     "startOffset": 1938,
-     "endOffset": 2096,
-     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=1938s"
-    }
-   ]
+   "identifier": "arXiv:2607.03436",
+   "subjectOf": {
+    "@id": "https://trchen.page/talk/routing-oracle/#video"
+   }
   },
   {
    "@type": "ScholarlyArticle",
@@ -841,6 +787,6 @@
  ]
 }
 </script>
-<script src="assets/site.js?v=f3083b8a" defer></script>
+<script src="assets/site.js?v=2d4d8ac3" defer></script>
 </body>
 </html>

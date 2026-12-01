@@ -88,10 +88,20 @@
     face.addEventListener("click", function () { play(face.closest(".yt"), 0); });
   });
   document.querySelectorAll("[data-seek]").forEach(function (ch) {
-    ch.addEventListener("click", function () {
-      play(ch.closest(".vpanel").querySelector(".yt"), parseInt(ch.dataset.seek, 10) || 0);
+    ch.addEventListener("click", function (ev) {
+      var panel = ch.closest(".vpanel");
+      if (!panel) return;            // no player on this page: let the link reach YouTube
+      ev.preventDefault();           // no-op on the home page, where chapters are buttons
+      play(panel.querySelector(".yt"), parseInt(ch.dataset.seek, 10) || 0);
     });
   });
+
+  /* ---- talk page: ?t=120s starts the player there (what the Clip links point to) ---- */
+  var deep = document.querySelector(".talkpage .yt iframe");
+  if (deep) {
+    var at = /[?&]t=(\d+)/.exec(location.search);
+    if (at && +at[1] > 0) deep.src += "&start=" + (+at[1]);
+  }
 
   /* ---- poster frames ---- */
   document.querySelectorAll(".yt[data-yt]").forEach(function (box) {

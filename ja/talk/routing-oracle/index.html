@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings — Teng-Ruei Chen</title>
+<meta name="description" content="確率的デコーディングの下でルーティング・オラクルが実際に何を測っているのかを扱った録画である。事前に一つのモデルを選ぶ方策と事後オラクルの差が、単一の数値ではなく区間しか同定しないのはなぜか、そしてその数値を意味あるものにするために何を併記すべきかを順に説明する。英語、スライドあり。">
+<link rel="canonical" href="https://trchen.page/ja/talk/routing-oracle/">
+<link rel="alternate" hreflang="en" href="https://trchen.page/talk/routing-oracle/"><link rel="alternate" hreflang="zh-Hant-TW" href="https://trchen.page/zh/talk/routing-oracle/"><link rel="alternate" hreflang="ja" href="https://trchen.page/ja/talk/routing-oracle/"><link rel="alternate" hreflang="x-default" href="https://trchen.page/talk/routing-oracle/">
+<meta name="author" content="Teng-Ruei Chen">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="Teng-Ruei Chen">
+<meta property="og:url" content="https://trchen.page/ja/talk/routing-oracle/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:title" content="What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings">
+<meta property="og:description" content="確率的デコーディングの下でルーティング・オラクルが実際に何を測っているのかを扱った録画である。事前に一つのモデルを選ぶ方策と事後オラクルの差が、単一の数値ではなく区間しか同定しないのはなぜか、そしてその数値を意味あるものにするために何を併記すべきかを順に説明する。英語、スライドあり。">
+<meta property="og:image" content="https://i.ytimg.com/vi/k78QqQo13PY/maxresdefault.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings">
+<meta property="og:video" content="https://www.youtube.com/watch?v=k78QqQo13PY">
+<meta property="og:video:url" content="https://www.youtube.com/watch?v=k78QqQo13PY">
+<meta property="og:video:duration" content="2096">
+<meta name="twitter:card" content="player">
+<meta name="twitter:title" content="What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings">
+<meta name="twitter:description" content="確率的デコーディングの下でルーティング・オラクルが実際に何を測っているのかを扱った録画である。事前に一つのモデルを選ぶ方策と事後オラクルの差が、単一の数値ではなく区間しか同定しないのはなぜか、そしてその数値を意味あるものにするために何を併記すべきかを順に説明する。英語、スライドあり。">
+<meta name="twitter:image" content="https://i.ytimg.com/vi/k78QqQo13PY/maxresdefault.jpg">
+<meta name="twitter:player" content="https://www.youtube.com/embed/k78QqQo13PY">
+<meta name="twitter:player:width" content="1280">
+<meta name="twitter:player:height" content="720">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../favicon-96.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16191A" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../../../assets/style.css?v=c3655c10">
+</head>
+<body>
+<a class="skip" href="#talk">本文へスキップ</a>
+<header class="topbar">
+  <nav class="topnav" aria-label="略歴"><a href="../../../ja/#about">略歴</a><a href="../../../ja/#research">研究</a><a href="../../../ja/#publications">論文</a><a href="../../../ja/#deposits">データセット・ソフトウェア</a><a href="../../../ja/#patents">特許（発明者）</a><a href="../../../ja/#awards">受賞</a><a href="./" aria-current="page">講演</a></nav>
+  <div class="topbar-r">
+    <nav class="langs" aria-label="Language"><a href="../../../talk/routing-oracle/" hreflang="en">EN</a><a href="../../../zh/talk/routing-oracle/" hreflang="zh-Hant-TW">中文</a><a href="../../../ja/talk/routing-oracle/" hreflang="ja" aria-current="page">日本語</a></nav>
+    <button class="themebtn" type="button" data-theme-toggle aria-label="テーマ">◐</button>
+  </div>
+</header>
+<main class="page talkpage" id="main">
+  <div class="col">
+    <article class="talkwrap" id="talk">
+      <span class="eyebrow">講演録画</span>
+      <h1 class="talk-h1">What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings</h1>
+      <p class="talk-by">Teng-Ruei Chen · arXiv:2607.03436 [cs.LG] · Jul 2026</p>
+
+      <div class="vpanel talk-v">
+        <div class="yt" data-yt="k78QqQo13PY" data-title="What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings">
+          <iframe src="https://www.youtube-nocookie.com/embed/k78QqQo13PY?rel=0&amp;modestbranding=1"
+            title="What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; encrypted-media; picture-in-picture; web-share"></iframe>
+        </div>
+        <div class="chapters">
+          <div class="chaphead"><b>チャプター</b><span class="talklang">発表は英語</span></div>
+          <a class="chap" href="https://www.youtube.com/watch?v=k78QqQo13PY&amp;t=0s" data-seek="0"><time>0:00</time><span>はじめに</span></a><a class="chap" href="https://www.youtube.com/watch?v=k78QqQo13PY&amp;t=96s" data-seek="96"><time>1:36</time><span>モデル選択がなぜ重要か</span></a><a class="chap" href="https://www.youtube.com/watch?v=k78QqQo13PY&amp;t=507s" data-seek="507"><time>8:27</time><span>理想的なスコアが測るもの</span></a><a class="chap" href="https://www.youtube.com/watch?v=k78QqQo13PY&amp;t=1016s" data-seek="1016"><time>16:56</time><span>本論文で検証したこと</span></a><a class="chap" href="https://www.youtube.com/watch?v=k78QqQo13PY&amp;t=1662s" data-seek="1662"><time>27:42</time><span>考え方の応用</span></a><a class="chap" href="https://www.youtube.com/watch?v=k78QqQo13PY&amp;t=1938s" data-seek="1938"><time>32:18</time><span>貢献とまとめ</span></a>
+        </div>
+      </div>
+
+      <div class="talk-grid">
+        <div class="talk-about">
+          <h2>この講演について</h2>
+          <p>確率的デコーディングの下でルーティング・オラクルが実際に何を測っているのかを扱った録画である。事前に一つのモデルを選ぶ方策と事後オラクルの差が、単一の数値ではなく区間しか同定しないのはなぜか、そしてその数値を意味あるものにするために何を併記すべきかを順に説明する。英語、スライドあり。</p>
+          <h2>対応する論文</h2>
+          <p class="talk-paper">What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings</p>
+          <div class="acts"><a href="https://arxiv.org/abs/2607.03436">Arxiv</a><a href="https://arxiv.org/pdf/2607.03436">Pdf</a><a href="https://youtu.be/k78QqQo13PY">YouTubeで見る</a></div>
+        </div>
+        <dl class="talk-facts"><div><dt>長さ</dt><dd>34:56</dd></div><div><dt>公開</dt><dd>2026-12-01</dd></div><div><dt>チャプター</dt><dd>6</dd></div></dl>
+      </div>
+
+      <p class="talk-back"><a href="../../../ja/">← トップページへ戻る</a></p>
+    </article>
+
+    <footer class="site">
+      <span>Teng-Ruei Chen · ymchen.bi04g@g2.nctu.edu.tw</span>
+      <span>2026年11月更新</span>
+    </footer>
+  </div>
+</main>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://trchen.page/#person",
+   "name": "Teng-Ruei Chen",
+   "url": "https://trchen.page/",
+   "sameAs": [
+    "https://scholar.google.com/citations?user=PiuFUZ8AAAAJ",
+    "https://orcid.org/0000-0001-8995-334X"
+   ]
+  },
+  {
+   "@type": "ScholarlyArticle",
+   "@id": "https://trchen.page/#routing-oracle",
+   "name": "What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings",
+   "headline": "What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings",
+   "datePublished": "2026",
+   "author": {
+    "@id": "https://trchen.page/#person"
+   },
+   "url": "https://arxiv.org/abs/2607.03436"
+  },
+  {
+   "@type": "VideoObject",
+   "@id": "https://trchen.page/ja/talk/routing-oracle/#video",
+   "name": "What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings",
+   "description": "確率的デコーディングの下でルーティング・オラクルが実際に何を測っているのかを扱った録画である。事前に一つのモデルを選ぶ方策と事後オラクルの差が、単一の数値ではなく区間しか同定しないのはなぜか、そしてその数値を意味あるものにするために何を併記すべきかを順に説明する。英語、スライドあり。",
+   "url": "https://trchen.page/ja/talk/routing-oracle/",
+   "uploadDate": "2026-12-01T09:00:00+08:00",
+   "duration": "PT34M56S",
+   "inLanguage": "en",
+   "thumbnailUrl": "https://i.ytimg.com/vi/k78QqQo13PY/maxresdefault.jpg",
+   "embedUrl": "https://www.youtube-nocookie.com/embed/k78QqQo13PY",
+   "contentUrl": "https://www.youtube.com/watch?v=k78QqQo13PY",
+   "author": {
+    "@id": "https://trchen.page/#person"
+   },
+   "creator": {
+    "@id": "https://trchen.page/#person"
+   },
+   "publisher": {
+    "@id": "https://trchen.page/#person"
+   },
+   "about": {
+    "@id": "https://trchen.page/#routing-oracle"
+   },
+   "hasPart": [
+    {
+     "@type": "Clip",
+     "name": "はじめに",
+     "startOffset": 0,
+     "endOffset": 96,
+     "url": "https://trchen.page/ja/talk/routing-oracle/?t=0s"
+    },
+    {
+     "@type": "Clip",
+     "name": "モデル選択がなぜ重要か",
+     "startOffset": 96,
+     "endOffset": 507,
+     "url": "https://trchen.page/ja/talk/routing-oracle/?t=96s"
+    },
+    {
+     "@type": "Clip",
+     "name": "理想的なスコアが測るもの",
+     "startOffset": 507,
+     "endOffset": 1016,
+     "url": "https://trchen.page/ja/talk/routing-oracle/?t=507s"
+    },
+    {
+     "@type": "Clip",
+     "name": "本論文で検証したこと",
+     "startOffset": 1016,
+     "endOffset": 1662,
+     "url": "https://trchen.page/ja/talk/routing-oracle/?t=1016s"
+    },
+    {
+     "@type": "Clip",
+     "name": "考え方の応用",
+     "startOffset": 1662,
+     "endOffset": 1938,
+     "url": "https://trchen.page/ja/talk/routing-oracle/?t=1662s"
+    },
+    {
+     "@type": "Clip",
+     "name": "貢献とまとめ",
+     "startOffset": 1938,
+     "endOffset": 2096,
+     "url": "https://trchen.page/ja/talk/routing-oracle/?t=1938s"
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Teng-Ruei Chen",
+     "item": "https://trchen.page/ja/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings",
+     "item": "https://trchen.page/ja/talk/routing-oracle/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="../../../assets/site.js?v=2d4d8ac3" defer></script>
+</body>
+</html>

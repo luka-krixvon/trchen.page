@@ -29,12 +29,12 @@
 <meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16191A" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=228b4981">
+<link rel="stylesheet" href="../assets/style.css?v=c3655c10">
 </head>
 <body>
 <a class="skip" href="#about">本文へスキップ</a>
 <header class="topbar">
-  <nav class="topnav" aria-label="略歴"><a href="#about">略歴</a><a href="#research">研究</a><a href="#publications">論文</a><a href="#deposits">データセット・ソフトウェア</a><a href="#patents">特許（発明者）</a><a href="#awards">受賞</a></nav>
+  <nav class="topnav" aria-label="略歴"><a href="#about">略歴</a><a href="#research">研究</a><a href="#publications">論文</a><a href="#deposits">データセット・ソフトウェア</a><a href="#patents">特許（発明者）</a><a href="#awards">受賞</a><a href="talk/routing-oracle/">講演</a></nav>
   <div class="topbar-r">
     <nav class="langs" aria-label="Language"><a href="../" hreflang="en">EN</a><a href="../zh/" hreflang="zh-Hant-TW">中文</a><a href="../ja/" hreflang="ja" aria-current="page">日本語</a></nav>
     <button class="themebtn" type="button" data-theme-toggle aria-label="テーマ">◐</button>
@@ -48,6 +48,7 @@
     <p class="fields">AIインフラ · LLM推論 · 情報セキュリティ · 深層学習 · バイオインフォマティクス</p>
     <p class="meta">台湾・桃園 · <a href="mailto:ymchen.bi04g@g2.nctu.edu.tw">ymchen.bi04g@g2.nctu.edu.tw</a></p>
     <nav class="idlinks" aria-label="Profiles"><a href="https://scholar.google.com/citations?user=PiuFUZ8AAAAJ" rel="me">Google Scholar</a><a href="https://orcid.org/0000-0001-8995-334X" rel="me">ORCID</a><a href="https://www.linkedin.com/in/luka-chen/" rel="me">LinkedIn</a><a href="https://github.com/luka-krixvon" rel="me">GitHub</a></nav>
+    <a class="talk-cta" href="talk/routing-oracle/"><span class="tc-play"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0l10 5-10 5z"/></svg></span><span class="tc-txt"><b>講演の録画を見る</b><span>What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings</span></span><span class="tc-dur">34:56</span></a>
   </div>
 </header>
   <div class="col">
@@ -559,65 +560,10 @@
     "https://arxiv.org/abs/2607.03436",
     "https://arxiv.org/pdf/2607.03436"
    ],
-   "identifier": "arXiv:2607.03436"
-  },
-  {
-   "@type": "VideoObject",
-   "name": "What Does a Routing Oracle Measure Under Stochastic Decoding? Coupling, Scorer Choice, and Single-Commit Ceilings",
-   "description": "ルーティング評価では、回答を見る前に一つのモデルを選ぶ方策と、記録済みの回答のどれかが正しければ正解と数える事後オラクルが比較される。確率的デコーディングの下では両者は異なる決定クラスであり、その差はしばしば「ルーティングの伸びしろ」と読まれる。11のオープンモデルの凍結正誤テンソル（問題×モデルごとに30応答）をGSM8K・MATH-500・GPQA-Diamondで監査した。",
-   "uploadDate": "2026-12-01T09:00:00+08:00",
-   "duration": "PT34M56S",
-   "inLanguage": "en",
-   "thumbnailUrl": "https://i.ytimg.com/vi/k78QqQo13PY/maxresdefault.jpg",
-   "embedUrl": "https://www.youtube.com/embed/k78QqQo13PY",
-   "contentUrl": "https://www.youtube.com/watch?v=k78QqQo13PY",
-   "about": {
-    "@id": "https://trchen.page/#routing-oracle"
-   },
-   "hasPart": [
-    {
-     "@type": "Clip",
-     "name": "はじめに",
-     "startOffset": 0,
-     "endOffset": 96,
-     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=0s"
-    },
-    {
-     "@type": "Clip",
-     "name": "モデル選択がなぜ重要か",
-     "startOffset": 96,
-     "endOffset": 507,
-     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=96s"
-    },
-    {
-     "@type": "Clip",
-     "name": "理想的なスコアが測るもの",
-     "startOffset": 507,
-     "endOffset": 1016,
-     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=507s"
-    },
-    {
-     "@type": "Clip",
-     "name": "本論文で検証したこと",
-     "startOffset": 1016,
-     "endOffset": 1662,
-     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=1016s"
-    },
-    {
-     "@type": "Clip",
-     "name": "考え方の応用",
-     "startOffset": 1662,
-     "endOffset": 1938,
-     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=1662s"
-    },
-    {
-     "@type": "Clip",
-     "name": "貢献とまとめ",
-     "startOffset": 1938,
-     "endOffset": 2096,
-     "url": "https://www.youtube.com/watch?v=k78QqQo13PY&t=1938s"
-    }
-   ]
+   "identifier": "arXiv:2607.03436",
+   "subjectOf": {
+    "@id": "https://trchen.page/ja/talk/routing-oracle/#video"
+   }
   },
   {
    "@type": "ScholarlyArticle",
@@ -841,6 +787,6 @@
  ]
 }
 </script>
-<script src="../assets/site.js?v=f3083b8a" defer></script>
+<script src="../assets/site.js?v=2d4d8ac3" defer></script>
 </body>
 </html>
