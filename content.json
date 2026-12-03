@@ -21,14 +21,14 @@
     "name_zh": "陳騰瑞",
     "primary_link": "scholar",
     "linkedin": "https://www.linkedin.com/in/luka-chen/",
-    "metrics_updated": "2026-12-02"
+    "metrics_updated": "2026-12-03"
   },
   "counts": {
     "publications": 13,
     "patents": 12,
     "deposits": 3,
     "awards": 9,
-    "citations": 114,
+    "citations": 116,
     "h_index": 6,
     "i10_index": 4
   },
@@ -1655,7 +1655,7 @@
       "kind": "dataset",
       "title": "When Strong Reasoners Join the Pool: run record and code (NVIDIA B300, MATH-500)",
       "record": "23939046",
-      "views": 183,
+      "views": 185,
       "downloads": 24
     }
   ],
