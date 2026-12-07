@@ -21,7 +21,7 @@
     "name_zh": "陳騰瑞",
     "primary_link": "scholar",
     "linkedin": "https://www.linkedin.com/in/luka-chen/",
-    "metrics_updated": "2026-12-06"
+    "metrics_updated": "2026-12-07"
   },
   "counts": {
     "publications": 13,
@@ -1647,7 +1647,7 @@
       "title": "Per-layer int8 activation captures of Qwen3-1.7B (W8A8) for the fault-injection study in arXiv:2609.00363",
       "record": "23696093",
       "views": 33,
-      "downloads": 18
+      "downloads": 20
     },
     {
       "year": 2026,
