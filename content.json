@@ -21,14 +21,14 @@
     "name_zh": "陳騰瑞",
     "primary_link": "scholar",
     "linkedin": "https://www.linkedin.com/in/luka-chen/",
-    "metrics_updated": "2026-12-07"
+    "metrics_updated": "2026-12-08"
   },
   "counts": {
     "publications": 13,
     "patents": 12,
     "deposits": 3,
     "awards": 9,
-    "citations": 116,
+    "citations": 117,
     "h_index": 6,
     "i10_index": 4
   },
@@ -1637,7 +1637,7 @@
       "kind": "software",
       "title": "deterministic-int8-llm-inference: measurement programme and reproducibility companion for two papers on cross-kernel INT8 inference numerics",
       "record": "23695800",
-      "views": 37,
+      "views": 38,
       "downloads": 11
     },
     {
