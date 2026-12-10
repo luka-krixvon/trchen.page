@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-"""Refresh the citation count and Zenodo statistics in content.json.
+"""Refresh the Zenodo statistics in content.json.
 
     python3 refresh_metrics.py && python3 build.py
 
 The figures are baked into the built pages, so they are refreshed here rather
 than fetched in the visitor's browser. Run it by hand, or let the daily
 GitHub Actions workflow do it.
+
+Citation figures are NOT fetched here. The page quotes Google Scholar, which
+has no API and blocks automated clients, so counts.citations / h_index /
+i10_index and site.metrics_updated are set by hand from the profile at
+metrics.source_url. Nothing in this script writes them.
 
 A source that is rate limiting or down is retried a few times and then skipped:
 the figure already on file is kept rather than being zeroed, and the script
@@ -17,12 +22,9 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import date
 
 HERE = pathlib.Path(__file__).parent
 CJ = HERE / "content.json"
-S2 = ("https://api.semanticscholar.org/graph/v1/paper/batch"
-      "?fields=title,citationCount,externalIds")
 UA = {"User-Agent": "personal-site-metrics/1.0 (+https://github.com/luka-krixvon)"}
 ATTEMPTS = 4
 
@@ -51,39 +53,10 @@ def fetch(url, data=None, label=""):
     return None
 
 
-def ident(pub):
-    for url in pub.get("links", {}).values():
-        if "arxiv.org/abs/" in url:
-            return "arXiv:" + url.rsplit("/", 1)[-1]
-        if "doi.org/" in url:
-            return "DOI:" + url.split("doi.org/", 1)[1]
-    return None
-
 
 def main():
     c = json.loads(CJ.read_text(encoding="utf-8"))
     changed = []
-
-    m = c.get("metrics") or {}
-    aid = m.get("openalex_id")
-    if not aid or "citations" not in c["counts"]:
-        print("  citation figures not shown on the page; skipping OpenAlex")
-    else:
-        a = fetch("https://api.openalex.org/authors/%s" % aid, label="openalex %s" % aid)
-        stats = (a or {}).get("summary_stats") or {}
-        got = {
-            "citations": (a or {}).get("cited_by_count"),
-            "h_index":   stats.get("h_index"),
-            "i10_index": stats.get("i10_index"),
-        }
-        if a and all(v is not None for v in got.values()):
-            for k, v in got.items():
-                if c["counts"].get(k) != v:
-                    changed.append("%s %s -> %s" % (k, c["counts"].get(k), v))
-                c["counts"][k] = v
-            print("  openalex: %(citations)s citations, h-index %(h_index)s, i10 %(i10_index)s" % got)
-        else:
-            print("  openalex unavailable; figures left at %s" % c["counts"].get("citations"))
 
     for dep in c.get("deposits", []):
         rid = dep.get("record")
@@ -101,10 +74,11 @@ def main():
         print("  %5s views %4s downloads  %s" % (v, d, dep["title"][:46]))
 
     if not changed:
-        # stamping the date on an unchanged file would make an empty commit every day
+        # writing an unchanged file would make an empty commit every day
         print("\nno figures moved; content.json left alone")
         return 0
-    c["site"]["metrics_updated"] = date.today().isoformat()
+    # site.metrics_updated is the date on the citation line, which this script
+    # no longer sources, so it is left exactly as the hand edit set it.
     CJ.write_text(json.dumps(c, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("\nchanged: " + "; ".join(changed))
     return 0

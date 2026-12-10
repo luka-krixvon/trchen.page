@@ -28,9 +28,9 @@
     "patents": 12,
     "deposits": 3,
     "awards": 9,
-    "citations": 95,
+    "citations": 112,
     "h_index": 6,
-    "i10_index": 3
+    "i10_index": 5
   },
   "publications": [
     {
@@ -745,7 +745,7 @@
       "primary_title": "Google Scholar",
       "primary_sub": "citations, h-index, full list",
       "dep_stats": "{v} views · {d} downloads",
-      "metrics_note": "Citation figures from %s, as of %s. Checked daily.",
+      "metrics_note": "Citation figures from %s, as of %s.",
       "contribution": "Contribution. ",
       "patent_count": "%s patents",
       "co_first": "† Co-first authors",
@@ -967,7 +967,7 @@
       "primary_title": "Google Scholar",
       "primary_sub": "引用數、h-index、完整列表",
       "dep_stats": "{v} 次瀏覽 · {d} 次下載",
-      "metrics_note": "引用數據來自 %s，數據日期 %s，每日自動核對。",
+      "metrics_note": "引用數據來自 %s，數據日期 %s。",
       "contribution": "貢獻：",
       "patent_count": "%s 件",
       "co_first": "† 共同第一作者",
@@ -1188,7 +1188,7 @@
       "primary_title": "Google Scholar",
       "primary_sub": "被引用数・h-index・全リスト",
       "dep_stats": "{v} 閲覧 · {d} ダウンロード",
-      "metrics_note": "被引用データは %s より、%s 時点。毎日自動で照合しています。",
+      "metrics_note": "被引用データは %s より、%s 時点。",
       "contribution": "貢献：",
       "patent_count": "%s 件",
       "co_first": "† 筆頭著者（同等貢獻）",
@@ -1637,7 +1637,7 @@
       "kind": "software",
       "title": "deterministic-int8-llm-inference: measurement programme and reproducibility companion for two papers on cross-kernel INT8 inference numerics",
       "record": "23695800",
-      "views": 41,
+      "views": 42,
       "downloads": 11
     },
     {
@@ -1660,10 +1660,9 @@
     }
   ],
   "metrics": {
-    "source": "OpenAlex",
-    "source_url": "https://openalex.org/A5091465074",
-    "openalex_id": "A5091465074",
-    "scholar_url": "https://scholar.google.com/citations?user=PiuFUZ8AAAAJ"
+    "source": "Google Scholar",
+    "source_url": "https://scholar.google.com/citations?user=PiuFUZ8AAAAJ",
+    "openalex_id": "A5091465074"
   },
   "patent_group_order": [
     "compute",
