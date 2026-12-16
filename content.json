@@ -231,10 +231,12 @@
         "uploaded": "2026-12-01"
       },
       "links": {
+        "OpenReview": "https://openreview.net/forum?id=4AcZwTNDJq",
         "arXiv": "https://arxiv.org/abs/2607.03436",
-        "PDF": "https://arxiv.org/pdf/2607.03436"
+        "PDF": "https://arxiv.org/pdf/2607.03436",
+        "Code": "https://github.com/luka-krixvon/routing-oracle-experiment"
       },
-      "source": "arXiv",
+      "source": "TMLR",
       "summary": {
         "en": "Routing benchmarks compare a policy that must commit to one model before seeing its answer against a hindsight oracle that credits any correct recorded output. Under random decoding these are different decision classes, and the gap between them is often read as a routing opportunity. I audited frozen correctness tensors from 11 open models with 30 archived responses per query–model cell on GSM8K, MATH-500 and GPQA-Diamond.",
         "zh": "Routing 的 benchmark 會拿兩種東西相比：一種是看到回答之前就得選定模型的 policy，另一種是事後只要有任何一份記錄下來的回答正確就算數的 oracle。在 stochastic decoding 下這是兩種不同的 decision class，而兩者的落差常被當成「routing 還有多少空間」。我用 11 個開源模型的凍結 correctness tensor、每個 query×model 格存 30 份回應，在 GSM8K、MATH-500 與 GPQA-Diamond 上做稽核。",
@@ -728,7 +730,7 @@
     ],
     "ui": {
       "skip": "Skip to content",
-      "pub_sub": "The 2026 papers are arXiv preprints; the submitted versions are under peer review. Work before 2022 is protein structure prediction. The methodological question carries over.",
+      "pub_sub": "Papers shown as arXiv preprints have a submitted version under peer review. Work before 2022 is protein structure prediction. The methodological question carries over.",
       "watch_tpl": "{m}-min talk",
       "chapters": "Chapters",
       "talk_lang": "Talk in English",
@@ -852,7 +854,7 @@
       "integer-alibi": "arXiv:2608.13756 [cs.LG] · Aug 2026",
       "spec-sheets": "arXiv:2608.11693 [cs.AR] · Aug 2026",
       "resample-or-reroute": "arXiv:2607.08665 [cs.LG] · Jul 2026 · Research Square 10.21203/rs.3.rs-11021599/v1",
-      "routing-oracle": "arXiv:2607.03436 [cs.LG] · Jul 2026",
+      "routing-oracle": "Transactions on Machine Learning Research (TMLR) · Dec 2026",
       "net-zero": "電腦與通訊 (ICT Journal, ITRI), no. 197, pp. 35–42 · Mar 2024",
       "ultimate-limits": "Biomolecules, vol. 11, no. 11, 1627 · Nov 2021 · IF 4.88 · doi:10.3390/biom11111627",
       "cirpred": "BMC Bioinformatics, vol. 22, no. S10, 494 · Oct 2021 · IF 3.17 · doi:10.1186/s12859-021-04403-1",
@@ -950,7 +952,7 @@
     ],
     "ui": {
       "skip": "跳到主要內容",
-      "pub_sub": "2026 年的論文是 arXiv preprint，送審版本正在 peer review 中。2022 年以前的論文是蛋白質結構預測，方法學上的問題意識是同一個。",
+      "pub_sub": "標示為 arXiv preprint 的論文，送審版本正在 peer review 中。2022 年以前的論文是蛋白質結構預測，方法學上的問題意識是同一個。",
       "watch_tpl": "{m} 分鐘講解",
       "chapters": "章節",
       "talk_lang": "英語發表",
@@ -1073,7 +1075,7 @@
       "integer-alibi": "arXiv:2608.13756 [cs.LG] · Aug 2026",
       "spec-sheets": "arXiv:2608.11693 [cs.AR] · Aug 2026",
       "resample-or-reroute": "arXiv:2607.08665 [cs.LG] · Jul 2026 · Research Square 10.21203/rs.3.rs-11021599/v1",
-      "routing-oracle": "arXiv:2607.03436 [cs.LG] · Jul 2026",
+      "routing-oracle": "Transactions on Machine Learning Research (TMLR) · Dec 2026",
       "net-zero": "電腦與通訊 (ICT Journal, ITRI), no. 197, pp. 35–42 · Mar 2024",
       "ultimate-limits": "Biomolecules, vol. 11, no. 11, 1627 · Nov 2021 · IF 4.88 · doi:10.3390/biom11111627",
       "cirpred": "BMC Bioinformatics, vol. 22, no. S10, 494 · Oct 2021 · IF 3.17 · doi:10.1186/s12859-021-04403-1",
@@ -1171,7 +1173,7 @@
     ],
     "ui": {
       "skip": "本文へスキップ",
-      "pub_sub": "2026年の論文は arXiv preprint。投稿版は peer review 中。2022年以前はタンパク質構造予測。方法論上の問いは共通している。",
+      "pub_sub": "arXiv preprint と表示されている論文は、投稿版が peer review 中。2022年以前はタンパク質構造予測。方法論上の問いは共通している。",
       "watch_tpl": "{m}分の解説",
       "chapters": "チャプター",
       "talk_lang": "発表は英語",
@@ -1294,7 +1296,7 @@
       "integer-alibi": "arXiv:2608.13756 [cs.LG] · Aug 2026",
       "spec-sheets": "arXiv:2608.11693 [cs.AR] · Aug 2026",
       "resample-or-reroute": "arXiv:2607.08665 [cs.LG] · Jul 2026 · Research Square 10.21203/rs.3.rs-11021599/v1",
-      "routing-oracle": "arXiv:2607.03436 [cs.LG] · Jul 2026",
+      "routing-oracle": "Transactions on Machine Learning Research (TMLR) · Dec 2026",
       "net-zero": "電腦與通訊 (ICT Journal, ITRI), no. 197, pp. 35–42 · Mar 2024",
       "ultimate-limits": "Biomolecules, vol. 11, no. 11, 1627 · Nov 2021 · IF 4.88 · doi:10.3390/biom11111627",
       "cirpred": "BMC Bioinformatics, vol. 22, no. S10, 494 · Oct 2021 · IF 3.17 · doi:10.1186/s12859-021-04403-1",

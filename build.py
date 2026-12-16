@@ -140,7 +140,7 @@ def publication(pub, L, i, code):
     v, cid = pub.get("video"), pub["id"]
     if v and v.get("id") in ("", "VIDEO_ID") and not DEMO_VIDEO:
         v = None          # a placeholder id never ships a dead player
-    acts = "".join('<a href="%s">%s</a>' % (e(u), e(k.upper() if k in ("pdf", "bibtex") else k.capitalize()))
+    acts = "".join('<a href="%s">%s</a>' % (e(u), e(k))
                    for k, u in pub["links"].items())
     def pick(field):
         x = pub.get(field)
@@ -600,7 +600,7 @@ def talk_page(t, code):
 
     acts = []
     for k, u in (pub.get("links") or {}).items():
-        acts.append('<a href="%s">%s</a>' % (e(u), e(k.upper() if k in ("pdf", "bibtex") else k.capitalize())))
+        acts.append('<a href="%s">%s</a>' % (e(u), e(k)))
     acts.append('<a href="https://youtu.be/%s">%s</a>' % (e(v["id"]), e(L["ui"]["talk_watch_yt"])))
     venue = L["venues"].get(pub.get("venue_key", ""), pub.get("venue", ""))
 
