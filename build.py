@@ -533,13 +533,19 @@ def talk_jsonld(t, code):
     blurb = t["blurb"].get(code) or t["blurb"]["en"]
     person = {"@type": "Person", "@id": base + "/#person", "name": SITE["name"],
               "url": base + "/", "sameAs": [u for u in (SITE["scholar"], SITE["orcid"]) if u]}
+    links = pub.get("links") or {}
     article = {"@type": "ScholarlyArticle", "@id": base + "/#" + pub["id"],
                "name": pub["title"], "headline": pub["title"],
                "datePublished": str(pub["year"]),
-               "author": {"@id": base + "/#person"}}
-    canonical = (pub.get("links") or {}).get("DOI") or (pub.get("links") or {}).get("arXiv")
+               "author": {"@id": base + "/#person"},
+               "publication": {"@type": "PublicationEvent",
+                               "name": L["venues"].get(pub.get("venue_key", ""), "")}}
+    canonical = links.get("DOI") or links.get("arXiv")
     if canonical:
         article["url"] = canonical
+    same = sorted({u for u in links.values() if u})
+    if same:
+        article["sameAs"] = same
     video = {
         "@type": "VideoObject", "@id": canon + "#video",
         "name": pub["title"], "description": blurb, "url": canon,
