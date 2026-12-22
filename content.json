@@ -1648,7 +1648,7 @@
       "kind": "dataset",
       "title": "Per-layer int8 activation captures of Qwen3-1.7B (W8A8) for the fault-injection study in arXiv:2609.00363",
       "record": "23696093",
-      "views": 35,
+      "views": 36,
       "downloads": 24
     },
     {
@@ -1657,7 +1657,7 @@
       "kind": "dataset",
       "title": "When Strong Reasoners Join the Pool: run record and code (NVIDIA B300, MATH-500)",
       "record": "23939046",
-      "views": 213,
+      "views": 214,
       "downloads": 29
     }
   ],
