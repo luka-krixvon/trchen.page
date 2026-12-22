@@ -1639,7 +1639,7 @@
       "kind": "software",
       "title": "deterministic-int8-llm-inference: measurement programme and reproducibility companion for two papers on cross-kernel INT8 inference numerics",
       "record": "23695800",
-      "views": 45,
+      "views": 46,
       "downloads": 14
     },
     {
@@ -1648,7 +1648,7 @@
       "kind": "dataset",
       "title": "Per-layer int8 activation captures of Qwen3-1.7B (W8A8) for the fault-injection study in arXiv:2609.00363",
       "record": "23696093",
-      "views": 34,
+      "views": 35,
       "downloads": 24
     },
     {
@@ -1657,8 +1657,8 @@
       "kind": "dataset",
       "title": "When Strong Reasoners Join the Pool: run record and code (NVIDIA B300, MATH-500)",
       "record": "23939046",
-      "views": 210,
-      "downloads": 28
+      "views": 213,
+      "downloads": 29
     }
   ],
   "metrics": {
