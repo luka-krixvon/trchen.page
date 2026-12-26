@@ -27,7 +27,7 @@
     "publications": 13,
     "patents": 12,
     "deposits": 3,
-    "awards": 9,
+    "awards": 10,
     "citations": 118,
     "h_index": 6,
     "i10_index": 5
@@ -1339,6 +1339,34 @@
     ]
   },
   "awards": [
+    {
+      "year": 2026,
+      "competition": {
+        "zh": "115 年度 AI 新銳選拔",
+        "en": "AI Rising Star Selection, FY2026",
+        "ja": "AI Rising Star Selection, FY2026"
+      },
+      "project": {
+        "zh": "智慧居家照護韌性排班引擎",
+        "en": "Resilient scheduling engine for smart home care",
+        "ja": "Resilient scheduling engine for smart home care"
+      },
+      "award": {
+        "zh": "入選",
+        "en": "Selected",
+        "ja": "Selected"
+      },
+      "short": {
+        "zh": "AI 新銳選拔",
+        "en": "AI Rising Star Selection",
+        "ja": "AI Rising Star Selection"
+      },
+      "issuer": {
+        "en": "Taipei Computer Association",
+        "ja": "台北市コンピュータ協会",
+        "zh": "台北市電腦商業同業公會"
+      }
+    },
     {
       "year": 2023,
       "competition": {
