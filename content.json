@@ -1343,8 +1343,8 @@
       "year": 2026,
       "competition": {
         "zh": "115 年度 AI 新銳選拔",
-        "en": "AI Rising Star Selection, FY2026",
-        "ja": "AI Rising Star Selection, FY2026"
+        "en": "AI SPARK 2026",
+        "ja": "AI SPARK 2026"
       },
       "project": {
         "zh": "智慧居家照護韌性排班引擎",
@@ -1358,13 +1358,13 @@
       },
       "short": {
         "zh": "AI 新銳選拔",
-        "en": "AI Rising Star Selection",
-        "ja": "AI Rising Star Selection"
+        "en": "AI SPARK 2026",
+        "ja": "AI SPARK 2026"
       },
       "issuer": {
-        "en": "Taipei Computer Association",
-        "ja": "台北市コンピュータ協会",
-        "zh": "台北市電腦商業同業公會"
+        "en": "Administration for Digital Industries, moda",
+        "ja": "デジタル発展部デジタル産業署",
+        "zh": "數位發展部數位產業署"
       }
     },
     {
